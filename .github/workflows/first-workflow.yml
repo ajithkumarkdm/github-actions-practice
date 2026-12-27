@@ -1,21 +1,36 @@
-name: My First GitHub Actions
+name: Multiple Jobs Practice
 
 on:
   workflow_dispatch:
 
 jobs:
-  first-job:
+
+  job1:
+    name: First Job
     runs-on: ubuntu-latest
 
     steps:
-      - name: Welcome message
-        run: echo "Hello Ajith!"
+      - name: Welcome
+        run: echo "This is Job 1"
+
+      - name: Check Linux
+        run: uname -a
+
+  job2:
+    name: Second Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install information
+        run: echo "This is Job 2"
 
       - name: Check date
         run: date
 
-      - name: Check Linux user
-        run: whoami
+  job3:
+    name: Third Job
+    runs-on: ubuntu-latest
 
-      - name: Check working directory
-        run: pwd
+    steps:
+      - name: Final message
+        run: echo "All jobs completed"
