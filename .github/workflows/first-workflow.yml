@@ -1,0 +1,23 @@
+name: My First GitHub Actions
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Welcome message
+        run: echo "Hello! Welcome to GitHub Actions"
+
+      - name: Check current user
+        run: whoami
+
+      - name: Check working directory
+        run: pwd
+
+      - name: Check Linux version
+        run: uname -a
